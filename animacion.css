@@ -1,0 +1,218 @@
+body{
+    background-color: black;
+}
+
+h1{
+    color: white;
+    position: absolute;
+    left: 525px;
+    bottom: 20px;
+}
+.desaparecer{
+    display: none;
+}
+.contenedor {
+    height: 340px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.carro {
+    width: 500px;
+    height: 60px;
+    position: absolute;
+    bottom: 40px;
+}
+
+.luz{
+    /* margin-right: -25px; */
+    position: absolute;
+    left: -145px;
+    bottom: -10px;
+}
+
+/* .orllantas {
+    margin-right: 66px;
+    margin-top: -40px;
+    display: flex;
+    justify-content: end;
+    justify-content: space-around;
+    margin-left: 113px;
+} */
+
+.orllantas img {
+    position: absolute;
+    /* animation: orllantas 0.5s reverse infinite; */
+}
+
+.animar-llantas{
+    animation: orllantas 0.5s linear infinite;
+}
+
+.llantadelantera{
+    left: 37px;
+    bottom: -10px;
+}
+.llantatrasera{
+    right: 262px;
+    bottom: -10px;
+}
+
+@keyframes orllantas{
+    0% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(360deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+
+    }
+
+    .humo {
+        opacity: 0;
+        background-image: url(img/humo.png);
+        width: 100px;
+        height: 70px;
+        position: absolute;
+        left: 670px;
+        bottom: 30px;
+        z-index: 1;
+        /* animation: humo-anim 2s linear infinite, subir-bajarr 4s ease-in-out 0.3s infinite, humo-movimiento 2s steps(5) infinite; */
+    }
+
+    .animar-humo{
+        animation: humo-anim 2s linear infinite, subir-bajar 4s  ease-in-out 3s infinite, humo-movimiento 2s steps(5) infinite;
+    }
+    
+    @keyframes humo-movimiento{
+        100% {
+            background-position-x: 2000px;
+        }
+    }
+
+    @keyframes humo-anim {
+        60% {
+            opacity: 0;
+        }
+
+        98% {
+            opacity: 0.4;
+            transform: scale(1.1) translateY(-40px);
+            filter: blur(2px);
+        }
+        99% {
+            opacity: 0;
+            transform: scale(1.3) translateY(-60px);
+            filter: blur(4px);
+        }
+    }
+     @keyframes subir-bajarr {
+        0% {
+            transform: translateY(0);
+        }
+        30% {
+            transform: translateY(-40px);
+        }
+        50% {
+            transform: translateY(-40px);
+        }
+        85% {
+            transform: translateY(0);
+        }
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+    
+
+    @keyframes mover-fondo {
+        0% {
+            background-position-x: 0;
+        }
+        50% {
+            background-position-x: 722px;
+        }
+        100% {
+            background-position-x: 1440px;
+        }
+    }
+
+    .animar-fondo {
+        animation: mover-fondo 5s linear infinite;
+        background-repeat: repeat-x;
+        animation: mover-fondo 5s linear infinite, cambiar-fondo 20s infinite;
+    }
+
+    @keyframes cambiar-fondo {
+        0% {
+            background-image: url(img/horizontal-view-asphalt-road-background-600nw-2129858567.webp);
+        }
+        50% {
+            background-image: url(img/noche.jpg);
+        }
+        100% {
+            background-image: url(img/horizontal-view-asphalt-road-background-600nw-2129858567.webp);
+        }
+    }
+
+.luz {
+    opacity: 0;
+    /* animation: encender-luz 20s linear infinite; */
+}
+.animar-luz{
+    animation: encender-luz 20s linear infinite;
+}
+
+@keyframes encender-luz {
+    0% {
+        opacity: 0;
+    }
+    20%{
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    60% {
+        opacity: 1;
+    }
+    70% {
+        opacity: 0;
+    }
+    
+    100% {
+        opacity: 0;
+    }
+}
+
+
+    
+    @keyframes subir-bajar {
+        0% {
+            transform: translateY(0);
+        }
+        20% {
+            transform: translateY(-40px);
+        }
+        50% {
+            transform: translateY(-40px);
+        }
+        70% {
+            transform: translateY(0);
+        }
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+    .carro {
+        animation: subir-bajar 4s ease-in-out infinite;
+    }
